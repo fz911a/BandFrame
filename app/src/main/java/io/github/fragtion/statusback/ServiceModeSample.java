@@ -345,8 +345,8 @@ final class ServiceModeSample {
                 if (upper.startsWith("LTE")) lteSeen = true;
                 if (!lteSeen) continue;
                 int band = band(LTE_BAND, text);
-                int khz = bandwidth(text);
                 if (band != 0) lteBand = band;
+                int khz = lteBandwidth(lteBand, bandwidth(text));
                 if (khz != 0) lteKhz = khz;
             }
         }
@@ -481,7 +481,8 @@ final class ServiceModeSample {
         int id = Integer.parseInt(secondary.group(1) != null ? secondary.group(1) : secondary.group(2));
         int band = band(nr ? NR_BAND : LTE_BAND, text);
         if (band == 0 || id == 0) return false;
-        readings.put(id, new Reading(nr, false, band, bandwidth(text)));
+        int khz = bandwidth(text);
+        readings.put(id, new Reading(nr, false, band, nr ? khz : lteBandwidth(band, khz)));
         return true;
     }
 
@@ -580,7 +581,8 @@ final class ServiceModeSample {
                 int khz = Integer.parseInt(values[i + 2]);
                 if (type < 0 || type > 3 || band < (type == 2 ? 0 : 1) || band > (type >= 2 ? MAX_NR_BAND : 261)
                         || khz < 0 || khz > 2000000) return null;
-                readings.add(new Reading(type >= 2, (type & 1) != 0, band, khz));
+                boolean nr = type >= 2;
+                readings.add(new Reading(nr, (type & 1) != 0, band, nr ? khz : lteBandwidth(band, khz)));
             }
             return new ServiceModeSample(slot, readings, incomplete == 1, 0, false);
         } catch (NumberFormatException e) {
@@ -599,6 +601,20 @@ final class ServiceModeSample {
         Matcher matcher = BW.matcher(text);
         if (!matcher.find()) return 0;
         return mhzToKhz(matcher.group(1));
+    }
+
+    private static int lteBandwidth(int band, int khz) {
+        // ServiceMode can yield B40 BW:201 for the 20 MHz carrier. Limit this correction to B40.
+        if (band == 40 && khz == 201000) return 20000;
+        // TS 36.101 §5.6.1 lists LTE channel widths per carrier, before any aggregation.
+        switch (khz) {
+            case 1400: case 3000:
+                return band == 40 ? 0 : khz;
+            case 5000: case 10000: case 15000: case 20000:
+                return khz;
+            default:
+                return 0;
+        }
     }
 
     private static int mhzToKhz(String value) {
