@@ -6,6 +6,8 @@
 
 *An Xposed module for Samsung One UI 9 that customizes status-bar icons and displays serving-carrier information from Samsung ServiceMode.*
 
+**v1.63 测试版** · [下载 APK](https://github.com/fz911a/BandFrame/releases/download/v1.63/BandFrame-OneUI9-zh-v1.63.apk) · [查看发布说明](https://github.com/fz911a/BandFrame/releases/tag/v1.63)
+
 ## 效果预览
 
 以下为状态栏样式示意。实际字号、间距和内容随设备、所选样式及 ServiceMode 上报而变化。
