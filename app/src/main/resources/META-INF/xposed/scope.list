@@ -1,1 +1,4 @@
 com.android.systemui
+com.android.phone
+com.sec.android.RilServiceModeApp
+com.sec.phone
