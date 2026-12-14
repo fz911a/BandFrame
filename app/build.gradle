@@ -20,8 +20,12 @@ android {
         // AGP stops signing the release once minSdk is set high (verified: 21 signs, 26 does not).
         targetSdk 35
         minSdk 21
-        versionCode 1
-        versionName '1.0'
+        versionCode 65
+        versionName '1.63-oneui9-test-zh'
+    }
+
+    buildFeatures {
+        buildConfig true
     }
 
     compileOptions {

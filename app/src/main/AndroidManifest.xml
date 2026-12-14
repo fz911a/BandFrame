@@ -3,12 +3,23 @@
     <!-- Lets the app write the slot list to Settings.Secure. Grant once:
          pm grant io.github.fragtion.statusback android.permission.WRITE_SECURE_SETTINGS -->
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
-        android:label="StatusBack"
-        android:theme="@android:style/Theme.DeviceDefault.DayNight"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@style/Theme.BandFrame"
         android:allowBackup="false"
         android:supportsRtl="true">
+
+        <activity
+            android:name=".DiagnosticsActivity"
+            android:exported="false" />
+        <receiver android:name=".CarrierBootReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
 
         <activity
             android:name=".MainActivity"

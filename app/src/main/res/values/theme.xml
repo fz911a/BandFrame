@@ -1,0 +1,8 @@
+<resources>
+    <color name="bandframe_accent">#303030</color>
+    <color name="bandframe_background">#F2F2F2</color>
+    <style name="Theme.BandFrame" parent="android:style/Theme.DeviceDefault.DayNight">
+        <item name="android:colorAccent">@color/bandframe_accent</item>
+        <item name="android:windowBackground">@color/bandframe_background</item>
+    </style>
+</resources>
